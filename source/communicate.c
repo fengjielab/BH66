@@ -17,29 +17,29 @@
 #include "..\BH66F26x0_BodyFat_SDK\SDK_Interface.h"
 
 
-u8 g_CommCallBackEnable;
+volatile u8 g_CommCallBackEnable;
 COMM_BUF_T CommBufCb;
 
-u8 adc_uponce;
-u8 weight_uponce;
-u8 impedance_uponce;
+volatile u8 adc_uponce;
+volatile u8 weight_uponce;
+volatile u8 impedance_uponce;
 
-u8 get_version;
+volatile u8 get_version;
 
-u8 heart_trace;
+volatile u8 heart_trace;
 
-u8 adc_trace;
-u8 weight_trace;
+volatile u8 adc_trace;
+volatile u8 weight_trace;
 //u8 IsRsep;
-u16 RespTimerCnt;
-u16 TimeOnTrace;
+volatile u16 RespTimerCnt;
+volatile u16 TimeOnTrace;
 
-u8 EventResp;
+volatile  u8 EventResp;
 
-u8 GetRespWt;
-u8 GetRespBia;
-u8 GetRespWake;
-u8 GetRespSleep;
+volatile u8 GetRespWt;
+volatile u8 GetRespBia;
+volatile u8 GetRespWake;
+volatile u8 GetRespSleep;
 
 
 VERSION Vertab;
@@ -168,7 +168,7 @@ void AndroidWake_Proc()
 {	
 	if (wakeup_android)
 	{
-		if(SDKWeight.DataCurrent > 50)	
+		if(SDKWeight.DataCurrent > WakeWeight)	
 		{
 			wakedown_android = 1;
 			wakeup_android = 0;
@@ -185,7 +185,7 @@ void AndroidDown_Proc()
 {
 	if(wakedown_android == 1)
 	{
-		if(SDKWeight.DataCurrent < 50)	
+		if(SDKWeight.DataCurrent < WakeWeight)	
 		{
 			wakedown_android = 0;
 			ComData.sleep_resp_cnt = 0;
@@ -414,7 +414,10 @@ u8 CommGetFrame(PCOMM_BUF_T pCommBuf)
 	//不进行查找尾部，用LEN直接判断TAIL
 	//if(StrFind((u8*)&Tail, pCommBuf->rx_buf, FifoLen) == pCommBuf->rx_len)
 	pCommBuf->rx_len = pCommBuf->rx_buf[1];
-	
+	if(pCommBuf->rx_len > RX_BUF_SIZE )
+	{
+		return 0;
+	}
 	if(pCommBuf->rx_buf[0] == FRAMEHEAD && pCommBuf->rx_buf[pCommBuf->rx_len -1] == FRAMETAIL)
 	{		
 		pCommBuf->rx_crc = (((u16)(pCommBuf->rx_buf[pCommBuf->rx_len -2]))<<8) + pCommBuf->rx_buf[pCommBuf->rx_len -3];

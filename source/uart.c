@@ -44,16 +44,16 @@ unsigned long temp2;
 unsigned long tempadcwh;
 unsigned long encrypt_bodyohm;
 
-u8 wakeup_android;
-u8 wakedown_android;
+volatile u8 wakeup_android;
+volatile u8 wakedown_android;
 
 
-unsigned int  upweight;
-u8 gv8u_uart_rxnoack_count;
-u8 UartTxBusy;
-u8 UartRxNum;
-u8 tx_buffer[TX_BUF_SIZE];
-u8 rx_buffer[RX_BUF_SIZE];
+volatile unsigned int  upweight;
+volatile u8 gv8u_uart_rxnoack_count;
+volatile u8 UartTxBusy;
+volatile u8 UartRxNum;
+static volatile u8 tx_buffer[TX_BUF_SIZE];
+static volatile u8 rx_buffer[RX_BUF_SIZE];
 
 
 
@@ -99,7 +99,7 @@ DEFINE_ISR(ISR_uart, UART_VECTOR)		//UART 中断接收
 				UartRxNum++;
 				if(_rxif == 1)
 				{	
-					if(UartRxNum<UART_RXLEN_MAX)	
+					if(UartRxNum < UART_RXLEN_MAX)	
 					{	
 						rx_buffer[UartRxNum] = _txr_rxr;
 						UartRxNum++;					

@@ -5,6 +5,8 @@
 
 #define TraceTime  50
 
+#define WakeWeight  300
+
 
 #define  Major_Version  (0x01)	// 主版本号
 #define  Minor_Version  (0x00)	// 修订版本号
@@ -57,7 +59,7 @@ typedef struct {
 
 extern VERSION Vertab;
 
-extern u8 get_version;
+extern volatile u8 get_version;
 extern void Comm_Init(void);
 extern void CommSendFrame(PCOMM_BUF_T pCommBuf, PCOM_DATA_T pComData, u8*data, u8 len);
 extern void Trace_Proc();
