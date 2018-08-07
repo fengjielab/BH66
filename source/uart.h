@@ -144,19 +144,17 @@ extern unsigned long temp1;
 extern unsigned long temp2;
 extern unsigned long tempadcwh;
 extern unsigned long encrypt_bodyohm;
+extern volatile u8 wakeup_android;
+extern volatile u8 wakedown_android;
 
-extern u8 wakeup_android;
-extern u8 wakedown_android;
 
+extern volatile unsigned int  upweight;
+extern volatile u8 gv8u_uart_rxnoack_count;
+extern volatile u8 UartTxBusy;
+extern volatile u8 UartRxNum;
+extern   u8 tx_buffer[TX_BUF_SIZE];
+extern   u8 rx_buffer[RX_BUF_SIZE];
 
-extern unsigned int  upweight;
-
-extern u8 gv8u_uart_rxnoack_count;
-
-extern u8 UartTxBusy;
-extern u8 UartRxNum;
-extern u8 tx_buffer[TX_BUF_SIZE];
-extern u8 rx_buffer[RX_BUF_SIZE];
 
 
 

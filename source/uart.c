@@ -52,8 +52,8 @@ volatile unsigned int  upweight;
 volatile u8 gv8u_uart_rxnoack_count;
 volatile u8 UartTxBusy;
 volatile u8 UartRxNum;
-static volatile u8 tx_buffer[TX_BUF_SIZE];
-static volatile u8 rx_buffer[RX_BUF_SIZE];
+  u8 tx_buffer[TX_BUF_SIZE];
+  u8 rx_buffer[RX_BUF_SIZE];
 
 
 
@@ -67,7 +67,7 @@ void Urat_Tx_Buf(u8 *buf, u8 len)
 	//MemCpyU8(tx_buffer, buf, len);	
 	while(i < len)
 	{
-		UartTxBusy = 1;
+		//UartTxBusy = 1;
 		GCC_NOP();
 		if(_txif == 1)
 		{
@@ -75,7 +75,7 @@ void Urat_Tx_Buf(u8 *buf, u8 len)
 			i++;							
 		}	
 	}
-	UartTxBusy = 0;
+	//UartTxBusy = 0;
 }		
 
 
