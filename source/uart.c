@@ -55,6 +55,7 @@ volatile u8 UartRxNum;
   u8 tx_buffer[TX_BUF_SIZE];
   u8 rx_buffer[RX_BUF_SIZE];
 
+ volatile u8 UartRxTag;
 
 
 
@@ -67,7 +68,7 @@ void Urat_Tx_Buf(u8 *buf, u8 len)
 	//MemCpyU8(tx_buffer, buf, len);	
 	while(i < len)
 	{
-		//UartTxBusy = 1;
+		UartTxBusy = 1;
 		GCC_NOP();
 		if(_txif == 1)
 		{
@@ -75,7 +76,7 @@ void Urat_Tx_Buf(u8 *buf, u8 len)
 			i++;							
 		}	
 	}
-	//UartTxBusy = 0;
+	UartTxBusy = 0;
 }		
 
 
@@ -102,7 +103,7 @@ DEFINE_ISR(ISR_uart, UART_VECTOR)		//UART 中断接收
 					if(UartRxNum < UART_RXLEN_MAX)	
 					{	
 						rx_buffer[UartRxNum] = _txr_rxr;
-						UartRxNum++;					
+						UartRxNum++;	
 						//GCC_NOP();
 					}
 					else

@@ -1,26 +1,10 @@
-//asm (" message' **************************************************** ' ");
-//asm (" message' *       2017 BY BEST HEALTH ELECTRONIC INC         * ' ");
-//asm (" message' *__________________________________________________* ' ");
-//asm (" message' *      PROJECT NAME :  BH66F26x0_SDK_DemoCode      * ' ");
-//asm (" message' *           MCU     :   BH66F2650/BH66F2660        * ' ");
-//asm (" message' *      CFG  Version :     1.8/1.2                  * ' ");
-//asm (" message' *      IDE  Version :      7.95                    * ' ");
-//asm (" message' *      CODE Version :      1.3                     * ' ");
-//asm (" message' **************************************************** ' ");
-
 #include "common.h"
 #include "uart.h"
 #include "BH66F26x0_sys.h"
 #include "typedef.h"
 #include "communicate.h"
 
-
-
-
-
-
-//------------------------------ç‰¹åˆ«æ³¨æ„-----------demo code æµ‹è¯•å…¨èº«ä¸º å·¦åŠä¾§ ---------------------
-volatile unsigned char gu8v_Impedance_Test_Part;
+//------------------------------ÌØ±ğ×¢Òâ-----------demo code ²âÊÔÈ«Éí??×ó°ë??---------------------
 volatile unsigned int RxTwoLlegs;
 volatile unsigned int RxleftWholeBody;
 volatile unsigned int RxRightWholeBody;
@@ -29,148 +13,425 @@ volatile unsigned int RxRightLEG;
 volatile unsigned int RxTwoRarm;
 volatile unsigned int RxleftRarm;
 volatile unsigned int RxleftLEG;
-//volatile unsigned int TimerImpedaceTestOutTime;
 //----------------------------------------------------------------
 
-
-
-
-
-void fun_Power_on_Mode_Select()
-{
-	
-	CalibrationFlag  = 1;
-	
-	BHSDKState = ENTER_WEIGHT_NORMAL;
-	SDKWeight.flag.b.IsNeedTare = 1;			// ä¸Šé›»é‡é‡é»˜èªç‚º0kg
-
-	SDKImpedance.Channel= IMPEDANCE_CHANNEL_TWOARMS;	
-	wakeup_android = 1;
-	//get_version = 1;
-
-	
-	Vertab.Major_Version_Number = Major_Version;
-	Vertab.Minor_Version_Number = Minor_Version;
-	Vertab.Build_Number = Build_Version;
-}
-
-
-
+volatile unsigned int iTest;
+ 
 void main()
 {
-	//åˆ¤æ–·æ˜¯å¦ç‚ºä¸Šé›»å¾©ä½æˆ–è€…éæ­£å¸¸æƒ…æ³ä¸‹çš„å¾©ä½
-	//å¦‚æœæ˜¯ä¸Šé›»å¾©ä½ï¼ŒåŸ·è¡Œä¸Šé›»å¾©ä½åˆå§‹åŒ–ï¼Œåä¹‹åŸ·è¡ŒWDTæº¢å‡ºåˆå§‹åŒ–
+	//ÅĞ”àÊÇ·ñéÉÏëŠÍÎ»»òÕß·ÇÕı³£Çé›rÏÂµÄÍÎ»
+	//Èç¹ûÊÇÉÏëŠÍÎ»£¬ˆÌĞĞÉÏëŠÍÎ»³õÊ¼»¯£¬·´Ö®ˆÌĞĞWDTÒç³ö³õÊ¼??
 	if (_to == 0 || _pdf ==0)
 	{
-		fun_SysPowerOnInit();		 // ä¸Šé›»å¾©ä½åˆå§‹åŒ–
+		fun_SysPowerOnInit();		 // ÉÏëŠÍÎ»³õÊ¼??
 		fun_BodyFatScalesSDK_PowerOn();
 
-		fun_Power_on_Mode_Select();
+		CalibrationFlag  = 1;
+	
+		wakeup_android = 1;
+		wakedown_android = 0;
 
 		Comm_Init();
 		fun_uart_init();
-		//PowerOnUartTx();	
+
 		UploadStart();
+
+		BHSDKState = ENTER_WEIGHT_NORMAL;
+		SDKWeight.flag.b.IsNeedTare = 1;			// ÉÏëŠÖØÁ¿Ä¬ÕJ??kg	
 
 	}
 	else
 	{
-		//WDTæº¢å‡ºå¾©ä½åˆå§‹åŒ–
-		// é€²å…¥è‡ªå‹•å–šé†’åˆ¤æ–·
+		//WDTÒç³öÍÎ»³õÊ¼??
+		// ßMÈë×Ô„Ó†¾ĞÑÅĞ”à
 		GCC_CLRWDT();
 	}
-	
-	//ä¸»å¾ªç’°
+
 	while(1)
 	{	
 		GCC_CLRWDT();
 		fun_BodyFatScalesSDK();
 
 		CommChan_Proc();
-		Trace_Proc();
+/*		Trace_Proc();*/
 		
-		
-		// ç¨±é‡é¡¯ç¤ºæ§åˆ¶
+		iTest= (unsigned int)BHSDKState;
+
+		// ·QÖØï@Ê¾¿ØÖÆ
 		switch (BHSDKState)
 		{
-		case STATE_WEIGHT_PREPARE: 		
-			wakeup_android = 1;//é˜²æ­¢æœªè¿›å…¥ä¸‹ç§°çŠ¶æ€ã€‚
+//*****************½øÈëÌåÖØÄ£Ê½*****************
+		case STATE_WEIGHT_PREPARE:		
+			wakeup_android = 1;//·ÀÖ¹Î´½øÈëÏÂ³Æ×´Ì¬??
 			break;
 		case STATE_WEIGHT_NOLOAD:
-			wakeup_android = 1;//é˜²æ­¢æœªè¿›å…¥ä¸‹ç§°çŠ¶æ€ã€‚
+			wakeup_android = 1;//·ÀÖ¹Î´½øÈëÏÂ³Æ×´Ì¬??
 			break;
-		case STATE_WEIGHT_LOADUP:
-			AndroidWake_Proc();
+		case STATE_WEIGHT_LOADUP://ljl ÉÏ³Æ
+			AndroidWake_Proc();			
 			break;
-		case STATE_WEIGHT_LOADOK: 	
-			break;
-		case STATE_WEIGHT_LOADFIX://
-			break;
-		case STATE_WEIGHT_LOADDOWN: 
+		case STATE_WEIGHT_LOADOK://ljl ³ÆÖØ½áÊø	
+			UploadWhight();		
+			BHSDKState = ENTER_WEIGHT_NORMAL;
 			wakeup_android = 1;
+			break;
+		case STATE_WEIGHT_LOADDOWN: //ljl ÏÂ³Æ
+			AndroidDown_Proc();			
 			break;
 		case STATE_WEIGHT_OVERLOAD:
-			wakeup_android = 1;
+			wakeup_android = 1; 
 			break;
-		// é˜»æŠ—æ¨¡å¼æ˜¯éœ€è¦è‡ªå·±é€²å…¥çš„
+		
+//***************** ×è¿¹Ä£Ê½ÊÇĞèÒª×Ô¼ºßMÈë??****************
 		case STATE_IMPEDANCE_REFERENCE1:
-			//print_cali(Cali_CAL0, Flag_200ms);
-			//break;
+			break;		
 		case STATE_IMPEDANCE_REFERENCE2:
-			//print_cali(Cali_CAL1, Flag_200ms);
-			//break;
+			break;		
 		case STATE_IMPEDANCE_CHECKBODY:
-			//print_cali(Cali_CAL2, Flag_200ms);
 			break;
 		case STATE_IMPEDANCE_RX:
-			//print_cali(Cali_CAL3, Flag_200ms);
 			break;
 		case STATE_IMPEDANCE_FINISH:
-			//print_cali(Cali_CAL3, Flag_200ms);
-			UploadImpedance();					
-			//æµ‹å®Œé˜»æŠ—è¿›å…¥æ™®é€šç§°é‡æ¨¡å¼
+			
 			break;
 		case STATE_AUTOON_FASTMODE:
+		    break;
 		case STATE_AUTOON_SLOWMODE:
 			break;
 		case STATE_AUTOON_PASS:
 			break;
-		case STATE_AUTOON_FAIL:			
+		case STATE_AUTOON_FAIL: 		
 			GCC_HALT();
-			break;
-//*******************æ‰‹åŠ¨æ ‡å®šç”¨********************************			
+			break;					
+//*******************ÊÖ¶¯±ê¶¨??*******************************			
 		case STATE_WEIGHT_CAL0:
-			print_cali(Cali_CAL0, Flag_200ms);
+			CalibrationReslut_ljl(0x00);
+			//F0 09 01 11 00 51 F3 71 F1
 			break;
 		case STATE_WEIGHT_CAL1:
-			print_cali(Cali_CAL1, Flag_200ms);
+			CalibrationReslut_ljl(0x01);
 			break;
 		case STATE_WEIGHT_CAL2:
-			print_cali(Cali_CAL2, Flag_200ms);
+			CalibrationReslut_ljl(0x02);
 			break;
 		case STATE_WEIGHT_CAL3:
-			print_cali(Cali_CAL3, Flag_200ms);
+			CalibrationReslut_ljl(0x03);
 			break;
-//*************************************************************
+//********************ÌåÖØĞ£×¼½á¹û*****************************
 		case STATE_WEIGHT_CALPASS:
-			CalibrationSuccess();
+			CalibrationReslut_ljl(0x04);
 			break;
-		case STATE_WEIGHT_CALFAIL:	// æ¨™å®šå¤±æ•—
-			CalibrationFail();
+		case STATE_WEIGHT_CALFAIL:	// ˜Ë¶¨Ê§”¡
+			CalibrationReslut_ljl(0x05);
 			break;	
-//*************************************************************
-		case STATE_HEATRATE_PREPARE: // å¿ƒç‡æ¸¬é‡ä¸­			
-			//heartrate_pro();
-			break;
-		case STATE_HEATRATE_UPDATE:	// æœ‰å¿ƒç‡æ•¸æ“šæ›´æ–°,æ­¤æ™‚å¯ä»¥è®€å–æ•¸æ“š
-			break;
 		case  STATE_SDK_NONE:
 			GCC_CLRWDT();
 			break;
 		default:
 			break;
+		}
+			
+
+		if(get_two_arms)
+		{
+			switch (get_two_arms_step)
+			{
+			case 1:	
+			    SDKImpedance.Channel= IMPEDANCE_CHANNEL_TWOARMS;	
+			    BHSDKState = ENTER_IMPEDANCE;				
+				get_two_arms_step = 2;
+				break;
+			case 2:	
+				if(BHSDKState==STATE_IMPEDANCE_FINISH)
+				{
+				  Impedance_get_two_arms();
+				  get_two_arms_step = 3;	
+				}
+				break;	
+			case 3:	
+                  CommSendFrame_get_test(0x22, two_arms[0],two_arms[1],two_arms[2],two_arms[3],two_arms[4],two_arms[5]);
+				  get_two_arms_step = 4;			
+				break;											
+			case 4:	
+                  get_two_arms=0;
+				  get_two_arms_step = 0;
+				  BHSDKState = ENTER_WEIGHT_NORMAL;				
+				break;																		
+			}			
+		}
+		if(get_left_leg)
+		{
+			switch (get_left_leg_step)
+			{
+			case 1:	
+			    SDKImpedance.Channel= IMPEDANCE_CHANNEL_LEFTLEG;	
+			    BHSDKState = ENTER_IMPEDANCE;				
+				get_left_leg_step = 2;
+				break;
+			case 2:	
+				if(BHSDKState==STATE_IMPEDANCE_FINISH)
+				{
+				  Impedance_get_left_leg();
+				  get_left_leg_step = 3;	
+				}
+				break;								
+			case 3:	
+                  CommSendFrame_get_test(0x24, left_leg[0],left_leg[1], left_leg[2],left_leg[3], left_leg[4],left_leg[5]);
+				  get_left_leg_step = 4;			
+				break;											
+			case 4:	
+                  get_left_leg=0;
+				  get_left_leg_step = 0;
+				  BHSDKState = ENTER_WEIGHT_NORMAL;				
+				break;																		
+			}			
+		}
+		if(get_right_leg)
+		{
+			switch (get_right_leg_step)
+			{
+			case 1:	
+			    SDKImpedance.Channel= IMPEDANCE_CHANNEL_RIGHTLEG;	
+			    BHSDKState = ENTER_IMPEDANCE;				
+				get_right_leg_step = 2;
+				break;
+			case 2:	
+				if(BHSDKState==STATE_IMPEDANCE_FINISH)
+				{
+				  Impedance_get_right_leg();
+				  get_right_leg_step = 3;	
+				}
+				break;								
+			case 3:	
+                  CommSendFrame_get_test(0x26, right_leg[0],right_leg[1], right_leg[2],right_leg[3], right_leg[4],right_leg[5]);
+				  get_right_leg_step = 4;			
+				break;											
+			case 4:	
+                  get_right_leg=0;
+				  get_right_leg_step = 0;
+				  BHSDKState = ENTER_WEIGHT_NORMAL;				
+				break;																		
+			}			
+		}	
+		if(get_left_arm)
+		{
+			switch (get_left_arm_step)
+			{
+			case 1:	
+			    SDKImpedance.Channel= IMPEDANCE_CHANNEL_LEFTARM;	
+			    BHSDKState = ENTER_IMPEDANCE;				
+				get_left_arm_step = 2;
+				break;
+			case 2:	
+				if(BHSDKState==STATE_IMPEDANCE_FINISH)
+				{
+				  Impedance_get_left_arm();
+				  get_left_arm_step = 3;	
+				}
+				break;								
+			case 3:	
+                  CommSendFrame_get_test(0x28, left_arm[0],left_arm[1], left_arm[2],left_arm[3], left_arm[4],left_arm[5]);
+				  get_left_arm_step = 4;			
+				break;											
+			case 4:	
+                  get_left_arm=0;
+				  get_left_arm_step = 0;
+				  BHSDKState = ENTER_WEIGHT_NORMAL;				
+				break;																		
+			}			
+		}
+		if(get_right_arm)
+		{
+			switch (get_right_arm_step)
+			{
+			case 1:	
+			    SDKImpedance.Channel= IMPEDANCE_CHANNEL_RIGHTARM;	
+			    BHSDKState = ENTER_IMPEDANCE;				
+				get_right_arm_step = 2;
+				break;
+			case 2:	
+				if(BHSDKState==STATE_IMPEDANCE_FINISH)
+				{
+				  Impedance_get_right_arm();
+				  get_right_arm_step = 3;	
+				}
+				break;								
+			case 3:	
+                  CommSendFrame_get_test(0x30, right_arm[0],right_arm[1], right_arm[2],right_arm[3], right_arm[4],right_arm[5]);
+				  get_right_arm_step = 4;			
+				break;											
+			case 4:	
+                  get_right_arm=0;
+				  get_right_arm_step = 0;
+				  BHSDKState = ENTER_WEIGHT_NORMAL;				
+				break;																		
+			}			
 		}		
 
+//**************************************************************************//
+		if(get_left_body)
+		{
+			switch (get_left_body_step)
+			{
+			case 1:	
+			    SDKImpedance.Channel= IMPEDANCE_CHANNEL_LEFTBODY;	
+			    BHSDKState = ENTER_IMPEDANCE;				
+				get_left_body_step = 2;
+				break;
+			case 2:	
+				if(BHSDKState==STATE_IMPEDANCE_FINISH)
+				{
+				  Impedance_get_left_body();
+				  get_left_body_step = 3;	
+				}
+				break;	
+			case 3:	
+                  CommSendFrame_get_test(0x34, left_body[0],left_body[1], left_body[2],left_body[3], left_body[4],left_body[5]);
+				  get_left_body_step = 4;			
+				break;											
+			case 4:	
+                  get_left_body=0;
+				  get_left_body_step = 0;
+				  BHSDKState = ENTER_WEIGHT_NORMAL;				
+				break;																		
+			}			
+		}
+		if(get_right_body)
+		{
+			switch (get_right_body_step)
+			{
+			case 1:	
+			    SDKImpedance.Channel= IMPEDANCE_CHANNEL_RIGHTBODY;	
+			    BHSDKState = ENTER_IMPEDANCE;				
+				get_right_body_step = 2;
+				break;
+			case 2:	
+				if(BHSDKState==STATE_IMPEDANCE_FINISH)
+				{
+				  Impedance_get_right_body();
+				  get_right_body_step = 3;	
+				}
+				break;								
+			case 3:	
+                  CommSendFrame_get_test(0x36, right_body[0],right_body[1], right_body[2],right_body[3], right_body[4],right_body[5]);
+				  get_right_body_step = 4;			
+				break;											
+			case 4:	
+                  get_right_body=0;
+				  get_right_body_step = 0;
+				  BHSDKState = ENTER_WEIGHT_NORMAL;				
+				break;																		
+			}			
+		}
+		if(get_left_arm_right_leg)
+		{
+			switch (get_left_arm_right_leg_step)
+			{
+			case 1:	
+			    SDKImpedance.Channel= IMPEDANCE_CHANNEL_LEFTRAMANDRIGHTLEG;	
+			    BHSDKState = ENTER_IMPEDANCE;				
+				get_left_arm_right_leg_step = 2;
+				break;
+			case 2:	
+				if(BHSDKState==STATE_IMPEDANCE_FINISH)
+				{
+				  Impedance_get_left_arm_right_leg();
+				  get_left_arm_right_leg_step = 3;	
+				}
+				break;								
+			case 3:	
+                  CommSendFrame_get_test(0x38, left_arm_right_leg[0],left_arm_right_leg[1], left_arm_right_leg[2],left_arm_right_leg[3], left_arm_right_leg[4],left_arm_right_leg[5]);
+				  get_left_arm_right_leg_step = 4;			
+				break;											
+			case 4:	
+                  get_left_arm_right_leg=0;
+				  get_left_arm_right_leg_step = 0;
+				  BHSDKState = ENTER_WEIGHT_NORMAL;				
+				break;																		
+			}			
+		}	
+		if(get_right_arm_left_leg)
+		{
+			switch (get_right_arm_left_leg_step)
+			{
+			case 1:	
+			    SDKImpedance.Channel= IMPEDANCE_CHANNEL_RIGHTRAMANDLEFTLEG;	
+			    BHSDKState = ENTER_IMPEDANCE;				
+				get_right_arm_left_leg_step = 2;
+				break;
+			case 2:	
+				if(BHSDKState==STATE_IMPEDANCE_FINISH)
+				{
+				  Impedance_get_right_arm_left_leg();
+				  get_right_arm_left_leg_step = 3;	
+				}
+				break;								
+			case 3:	
+                  CommSendFrame_get_test(0x40, right_arm_left_leg[0],right_arm_left_leg[1], right_arm_left_leg[2],right_arm_left_leg[3], right_arm_left_leg[4],right_arm_left_leg[5]);
+				  get_right_arm_left_leg_step = 4;			
+				break;											
+			case 4:	
+                  get_right_arm_left_leg=0;
+				  get_right_arm_left_leg_step = 0;
+				  BHSDKState = ENTER_WEIGHT_NORMAL;				
+				break;																		
+			}			
+		}
+		if(get_two_legs)
+		{
+			switch (get_two_legs_step)
+			{
+			case 1:	
+			    SDKImpedance.Channel= IMPEDANCE_CHANNEL_TWOLEGS;	
+			    BHSDKState = ENTER_IMPEDANCE;				
+				get_two_legs_step = 2;
+				break;
+			case 2:	
+				if(BHSDKState==STATE_IMPEDANCE_FINISH)
+				{
+				  Impedance_get_two_legs();
+				  get_two_legs_step = 3;	
+				}
+				break;								
+			case 3:	
+                  CommSendFrame_get_test(0x42, two_legs[0],two_legs[1], two_legs[2],two_legs[3], two_legs[4],two_legs[5]);
+				  get_two_legs_step = 4;			
+				break;											
+			case 4:	
+                  get_two_legs=0;
+				  get_two_legs_step = 0;
+				  BHSDKState = ENTER_WEIGHT_NORMAL;				
+				break;																		
+			}			
+		}
+
+		if(get_trunk)
+		{
+			switch (get_trunk_step)
+			{
+			case 1:	
+			    SDKImpedance.Channel= IMPEDANCE_CHANNEL_TRUNK;	
+			    BHSDKState = ENTER_IMPEDANCE;				
+				get_trunk_step = 2;
+				break;
+			case 2:	
+				if(BHSDKState==STATE_IMPEDANCE_FINISH)
+				{
+				  Impedance_get_trunk();
+				  get_trunk_step = 3;	
+				}
+				break;								
+			case 3:	
+                  CommSendFrame_get_test(0x44, trunk[0],trunk[1], trunk[2],trunk[3], trunk[4],trunk[5]);
+				  get_trunk_step = 4;			
+				break;											
+			case 4:	
+                  get_trunk=0;
+				  get_trunk_step = 0;
+				  BHSDKState = ENTER_WEIGHT_NORMAL;				
+				break;																		
+			}			
+		}
 	}
 
 }

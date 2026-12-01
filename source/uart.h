@@ -152,6 +152,8 @@ extern volatile unsigned int  upweight;
 extern volatile u8 gv8u_uart_rxnoack_count;
 extern volatile u8 UartTxBusy;
 extern volatile u8 UartRxNum;
+extern volatile u8 UartRxTag;
+
 extern   u8 tx_buffer[TX_BUF_SIZE];
 extern   u8 rx_buffer[RX_BUF_SIZE];
 

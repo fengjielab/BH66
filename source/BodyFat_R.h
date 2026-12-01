@@ -2,30 +2,30 @@
 //___________________________________________________________________
 //  Copyright : 2015 BY HOLTEK SEMICONDUCTOR INC
 //  File Name : BodyFat.h
-// Description: é«”è„‚è¨ˆç®—
+// Description: ówÖ¬Ó‹Ëã
 //   Customer : Holtek Demo Code
 //Targer Board: None
 //___________________________________________________________________
 //___________________________________________________________________
 #ifndef _BODYFAT_H_
 #define _BODYFAT_H_
-//@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@ è®Šé‡èªªæ˜ @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+//@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@ ×ƒÁ¿ÕfÃ÷ @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 extern volatile unsigned long Body_Rx;
-//@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@ å…±ç”¨å‡½æ•¸ @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-// è¼¸å…¥çš„Impedanceå¿…é ˆå°æ–¼1530
+//@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@ ¹²ÓÃº¯”µ @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+// İ”ÈëµÄImpedance±ØíšĞ¡ì¶1530
 
-// è¼¸å…¥çš„Impedance=0xffff,Body_Rx=0xFFFFFFFF;
-//è¡¨ç¤ºé˜»æŠ—é‡æ¸¬éŒ¯èª¤ï¼Œç©¿é‹ç­‰æƒ…æ³,APPæ­¤æ™‚é¡¯ç¤ºé˜»æŠ—éŒ¯èª¤
+// İ”ÈëµÄImpedance=0xffff,Body_Rx=0xFFFFFFFF;
+//±íÊ¾×è¿¹Á¿œyåeÕ`£¬´©Ğ¬µÈÇé›r,APP´Ë•rï@Ê¾×è¿¹åeÕ`
 void FUN_GETBODYRX(unsigned int Impedance);
 //@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@ Application notes @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 //  Important
 //  en
-//  1.Options â†’ project settings
-//  2.project Options  â†’ linker Options â†’ Libraies Browse â†’ select the BodyFat_R.lib file
+//  1.Options ¡ú project settings
+//  2.project Options  ¡ú linker Options ¡ú Libraies Browse ¡ú select the BodyFat_R.lib file
 
 //  zh-tw
-//  å½™ç·¨èª¿ç”¨Cè«‹åœ¨IDE3000èœå–®æ¬„åŸ·è¡Œ
-//  1.é¸é … â†’ å°ˆæ¡ˆè¨­å®š
-//  2.å°ˆæ¡ˆè¨­å®š â†’ é€£æ¥é¸å‹,ç€è¦½é¸æ“‡Bodyfat_R.libæ–‡ä»¶
+//  ¡¾Õ{ÓÃCÕˆÔÚIDE3000²Ë†Î™ÚˆÌĞĞ
+//  1.ßxí— ¡ú Œ£°¸ÔO¶¨
+//  2.Œ£°¸ÔO¶¨ ¡ú ßB½ÓßxĞÍ,gÓ[ßx“ñBodyfat_R.libÎÄ¼ş
 
 #endif

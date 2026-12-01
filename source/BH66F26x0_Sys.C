@@ -2,7 +2,7 @@
 //___________________________________________________________________
 //  Copyright : 2017 BY HOLTEK SEMICONDUCTOR INC
 //  File Name : sys_init.c
-// Description: ç³»çµ±åˆå§‹åŒ–ç›¸é—œç¨‹åº
+// Description: Ïµ½y³õÊ¼»¯ÏàêP³ÌĞò
 //   Customer : Holtek Demo Code
 //Targer Board: BH66F26X0
 //     Note   :
@@ -34,10 +34,10 @@ static void fun_RamInit()
 	}
 }
 /********************************************************************
-Function: GPIOåˆå§‹åŒ–
+Function: GPIO³õÊ¼»¯
 INPUT	: none
 OUTPUT	: none
-NOTE	: æ‰€æœ‰IO configç‚ºè¼¸å…¥ å­˜åœ¨å•é¡Œ
+NOTE	: ËùÓĞIO configéİ”Èë ´æÔÚ†–î}
 ********************************************************************/
 void  fun_GPIOPowerOnInit()
 {
@@ -47,10 +47,10 @@ void  fun_GPIOPowerOnInit()
 // PA6-Uart-Rx     PA7-BLE_State
 	_pa   = 0B11111111;
 	_pac  = 0B11111111;
-	_papu = 0B11111111;	// BC7601 çš„IOè®¾ç½®å¤ªè¿‡å¤šï¼Œä¸ºäº†æ–¹ä¾¿ç§»æ¤ï¼Œå‡å°‘é”™è¯¯ï¼Œæ‰€ä»¥å–®ç¨åœ¨ BC7601.hè£¡é¢è¨­ç½® 
+	_papu = 0B11111111;	// BC7601 µÄIOÉèÖÃÌ«¹ı¶à£¬ÎªÁË·½±ãÒÆÖ²£¬¼õÉÙ´íÎó£¬ËùÒÔ†ÎªšÔÚ BC7601.hÑeÃæÔOÖÃ 
 	_pawu = 0B00000000;
 	_pas0 = 0B00000000;
-	_pas1 = 0B00000000;  //ä½¿ç”¨é€šç”¨ioå¼€å…³å‘¼å¸ç¯pa5
+	_pas1 = 0B00000000;  //Ê¹ÓÃÍ¨ÓÃio¿ª¹ØºôÎüµÆpa5
 // PB0-BLE prower  PB1-TEMP
 // PB2-LEDCOM3     PB3-LEDCOM2
 // PB4-Unused      PB5-Unused
@@ -86,10 +86,10 @@ void  fun_GPIOPowerOnInit()
 	_sledc1 = 0xff;
 }
 /********************************************************************
-Function: GPIOåˆå§‹åŒ–
+Function: GPIO³õÊ¼»¯
 INPUT	: none
 OUTPUT	: none
-NOTE	: æ‰€æœ‰IO configç‚ºè¼¸å‡º 
+NOTE	: ËùÓĞIO configéİ”³ö 
 ********************************************************************/
 void  fun_GPIOPowerDownInit()
 {
@@ -99,11 +99,11 @@ void  fun_GPIOPowerDownInit()
 // PA6-Uart-Rx     PA7-BLE_State
 	_pa   = 0B10000000;
 	_pac  = 0B00000000;
-	_papu = 0B00000000;			// BLEéƒ¨åˆ†å–®ç¨åœ¨ BC7601.hè£¡é¢è¨­ç½® 
+	_papu = 0B00000000;			// BLE²¿·Ö†ÎªšÔÚ BC7601.hÑeÃæÔOÖÃ 
 	_pawu = 0B00000000;
 	_pas0 = 0B00000000;
 	_pas1 = 0B00000000;
-//	_pas1 = 0B00111100;   //uart è®¾ç½®    
+//	_pas1 = 0B00111100;   //uart ÉèÖÃ    
 // PB0-BLE prower  PB1-TEMP
 // PB2-LEDCOM3     PB3-LEDCOM2
 // PB4-Unused      PB5-Unused
@@ -137,10 +137,10 @@ void  fun_GPIOPowerDownInit()
 	//_ifs1 = 0B00000000;
 }
 /********************************************************************
-Function: é…ç½®ç³»çµ±é »ç‡
+Function: ÅäÖÃÏµ½yîlÂÊ
 INPUT	: none
 OUTPUT	: none
-NOTE	: é©ç”¨HIRCÂ±2%çš„IP çš„ MCU
+NOTE	: ßmÓÃHIRC¡À2%µÄIP µÄ MCU
 ********************************************************************/
 void fun_SysClockInit()
 {
@@ -165,7 +165,7 @@ void fun_SysClockInit()
         _pas07 = 1;         // SET PA4 TO OSC2
         _pas06 = 1;
         _fhs  = 1;
-        _hxtc = 0x01;       // HXTM = 1ï¼ŒHXT Frequency<10MHz,HXT Oscillator Enable
+        _hxtc = 0x01;       // HXTM = 1£¬HXT Frequency<10MHz,HXT Oscillator Enable
         while (!_hxtf);     // Wait HXT Oscillator Stable
     #endif // _HXT_10M_BELOW_
     #ifdef _HXT_10M_OVER_
@@ -174,7 +174,7 @@ void fun_SysClockInit()
         _pas07 = 1;         // SET PA4 TO OSC2
         _pas06 = 1;
         _fhs  = 1;
-        _hxtc = 0x05;       // HXTM = 1ï¼ŒHXT Frequency>10MHz,HXT Oscillator Enable
+        _hxtc = 0x05;       // HXTM = 1£¬HXT Frequency>10MHz,HXT Oscillator Enable
         while (!_hxtf);     // Wait HXT Oscillator Stable
     #endif // _HXT_10M_OVER_
     #ifdef _LXT_
@@ -192,44 +192,30 @@ void fun_SysClockInit()
     #endif // _LIRC_
 }
 /********************************************************************
-Function: MCUä¸Šé›»åˆå§‹åŒ–
+Function: MCUÉÏëŠ³õÊ¼»¯
 INPUT	:
 OUTPUT	:
 NOTE	:
 ********************************************************************/
 void fun_SysPowerOnInit()
 {
-	//IAP not need	to init
-	//EEPROM not need to init
 	fun_GPIOPowerOnInit();	// GPIO
 	fun_SysClockInit();	// Sys Clock
 	fun_RamInit();		// RAM
 	SETWDTTIME_500MS(); // WDT
 	SETLVR_2_55V();		// LVR
 	SETLVD_LVDIN();		// LVD
-	// STM  unused
-	// PTM0 unused
-	// PTM1 unused
+
 	SETPTM2_TIMER2MS();	// PTM2
 	SETPTM2_ISRENABLE();
 	SETTIMEBASE0_8MS();	// Timebase0
 	SETTIMEBASE0_ENABLE();
 	SETTIMEBASE1_500MS();// Timebase1
 	SETTIMEBASE1_ENABLE();
-	
-	// SIM Unused
-	// SPIA
-	// UART
-	// ADC
-	// BodyFat
-	//LVDIN
-	//	SETLVD_ENABLE();
-	//EMI 
-	
 }
 
 /********************************************************************
-Function: é—œé–‰å„å€‹æ¨¡å¡Šé€²å…¥HALTæ¨¡å¼
+Function: êPé]¸÷‚€Ä£‰KßMÈëHALTÄ£Ê½
 INPUT	:
 OUTPUT	:
 NOTE	:
@@ -259,7 +245,7 @@ void fun_PowerDownInit()
 	// MF2E
 	// ADC
 	SET_ADC_IN_DISABLE();
-	// BodyFat SDK è®¾ç½®
+	// BodyFat SDK ÉèÖÃ
 	fun_GPIOPowerDownInit();// GPIO
 	gu8v_HaltTime = 0;
 	SET_DAC_DSIABLE();
@@ -268,28 +254,28 @@ void fun_PowerDownInit()
 }
 
 	
-//@------------å¤–éƒ¨ä¸­æ–·0å…¥å£å‡½æ•¸--------------@
+//@------------Íâ²¿ÖĞ”à0Èë¿Úº¯”µ--------------@
 DEFINE_ISR(INT0_ISR, INT0_VECTOR)
 {
 
 }
-//@------------å¤–éƒ¨ä¸­æ–·0å…¥å£å‡½æ•¸--------------@
+//@------------Íâ²¿ÖĞ”à0Èë¿Úº¯”µ--------------@
 DEFINE_ISR(INT1_ISR, INT1_VECTOR)
 {
 //	gbv_data_recive_flag = 1;
 }
-//@-------MuFunction0 ä¸­æ–·å…¥å£å‡½æ•¸------------@
-// STM0 & PTM0 å…±ç”¨
+//@-------MuFunction0 ÖĞ”àÈë¿Úº¯”µ------------@
+// STM0 & PTM0 ¹²ÓÃ
 DEFINE_ISR(MuFunction0_ISR, MuFunction0_VECTOR)
 {
 	//_ptm0af = 0;
 }
-//@------------ADC ä¸­æ–·å…¥å£å‡½æ•¸---------------@
+//@------------ADC ÖĞ”àÈë¿Úº¯”µ---------------@
 //DEFINE_ISR(ADC_ISR, ADC_VECTOR)
 //{
 //
 //}
-//@----------Timebase0 ä¸­æ–·å…¥å£å‡½æ•¸-----------@
+//@----------Timebase0 ÖĞ”àÈë¿Úº¯”µ-----------@
 
 extern volatile unsigned int  Led_Cnt;
 
@@ -309,7 +295,7 @@ DEFINE_ISR(Timebase0_ISR, Timebase0_VECTOR)
 //	gu8_Time_SleepMode_GetZero_Out_Time++;
 //	gbv_8ms_Using_Key_Scan =1;
 }
-//@----------Timebase1 ä¸­æ–·å…¥å£å‡½æ•¸-----------@
+//@----------Timebase1 ÖĞ”àÈë¿Úº¯”µ-----------@
 DEFINE_ISR(Timebase1_ISR, Timebase1_VECTOR)
 {
 
@@ -318,28 +304,28 @@ DEFINE_ISR(Timebase1_ISR, Timebase1_VECTOR)
 
 }
 
-//@-----------UART0 ä¸­æ–·å…¥å£å‡½æ•¸--------------@
+//@-----------UART0 ÖĞ”àÈë¿Úº¯”µ--------------@
 //DEFINE_ISR(UART0_ISR, UART0_VECTOR)
 //{
 //
 //}
-//@-----------UART1 ä¸­æ–·å…¥å£å‡½æ•¸--------------@
+//@-----------UART1 ÖĞ”àÈë¿Úº¯”µ--------------@
 //DEFINE_ISR(UART1_ISR, UART1_VECTOR)
 //{
 //
 //}
-//@-------------SPI ä¸­æ–·å…¥å£å‡½æ•¸--------------@
+//@-------------SPI ÖĞ”àÈë¿Úº¯”µ--------------@
 DEFINE_ISR(SPI_ISR, SPI_VECTOR)
 {
 
 }
-//@------------SIM ä¸­æ–·å…¥å£å‡½æ•¸---------------@
+//@------------SIM ÖĞ”àÈë¿Úº¯”µ---------------@
 DEFINE_ISR(SIM_ISR, SIM_VECTOR)
 {
 
 
 }
-//@-------MuFunction1 ä¸­æ–·å…¥å£å‡½æ•¸-----------@
+//@-------MuFunction1 ÖĞ”àÈë¿Úº¯”µ-----------@
 // Multi function1 PTM1 & PTM2
 
 extern u16 RespTimerCnt;
@@ -350,11 +336,10 @@ DEFINE_ISR(MuFunction1_ISR, MuFunction1_VECTOR)
 {
 	_ptm2af = 0;
 	RespTimerCnt++;
-	TimeOnTrace++;
-//	gu8v_UartTxTimeOutCnt++;
+/*	TimeOnTrace++;*/
 
 }
-//@-------MuFunction2 ä¸­æ–·å…¥å£å‡½æ•¸-----------@
+//@-------MuFunction2 ÖĞ”àÈë¿Úº¯”µ-----------@
 // Multi function2 LVD & EEPROM W
 DEFINE_ISR(MuFunction2_ISP, MuFunction2_VECTOR)
 {
