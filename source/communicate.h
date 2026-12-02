@@ -3,6 +3,9 @@
 
 
 
+extern unsigned char footCheckAttempt;
+void FootCheck_Poll(void);
+
 #define TraceTime  500
 
 #define WakeWeight  100

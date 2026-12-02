@@ -111,19 +111,42 @@ void fun_LoadAutoOnSetting()
 //                用戶設置  阻抗接口                      @
 // ======================================================@
 //@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+extern unsigned char footCheckAttempt;
+/* 25 samples per half-cycle for the existing 5 kHz divider. */
+static const unsigned int SinData_5KHz[32] = {
+    SINGAIN * 0, SINGAIN * 64, SINGAIN * 127, SINGAIN * 188, SINGAIN * 246, 
+    SINGAIN * 300, SINGAIN * 350, SINGAIN * 394, SINGAIN * 431, SINGAIN * 462, 
+    SINGAIN * 486, SINGAIN * 502, SINGAIN * 510, SINGAIN * 510, SINGAIN * 502, 
+    SINGAIN * 486, SINGAIN * 462, SINGAIN * 431, SINGAIN * 394, SINGAIN * 350, 
+    SINGAIN * 300, SINGAIN * 246, SINGAIN * 188, SINGAIN * 127, SINGAIN * 64
+};
+
 void fun_LoadImpedanceSetting()
 {
 	// Sin 波頻率設置
 	unsigned char i;
 	for (i = 0; i < 32; i++)
 	{
-		SinDataRam[i] =  SinData_50KHz[i];
+        if (footCheckAttempt)
+            SinDataRam[i] = SinData_5KHz[i];
+        else
+            SinDataRam[i] = SinData_50KHz[i];
 	}
-	SET_SINFREQ_50KHz();
+    if (footCheckAttempt) {
+        /* 50 samples/cycle: divider = HIRC / (5000 * 50). */
+        switch (_hircc & 0x0C) {
+        case 0x04: _sgn = 32 - 1; break; /* 8 MHz */
+        case 0x08: _sgn = 48 - 1; break; /* 12 MHz */
+        default:   _sgn = 16 - 1; break; /* 4 MHz */
+        }
+        _sgdnr = 25 - 1;
+    } else {
+        SET_SINFREQ_50KHz();
+    }
 	// 採樣率設置
 	SET_ADC_DATARATE_64HZ();
 	// 濾波參數設置
 	SDKADCFilterData.StableCntTag  = ADCSTABLE_IMPEDANCE_CNT;
 	SDKADCFilterData.StableThreshold   = ADCSTABLE_IMPEDANCE_THRESHOLD;
-	SDKImpedance.flag.b.IsUseTwoArms = CHECKBODY_TWOARMS;
+	SDKImpedance.flag.b.IsUseTwoArms = footCheckAttempt ? 0 : CHECKBODY_TWOARMS;
 }

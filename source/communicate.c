@@ -3,6 +3,7 @@
 #include "communicate.h"
 #include "BH66F2650.h"
 #include "cmdmsg.h"
+#include "BH66F26x0_Sys.h"
 #include "bodyfat_r.h"
 #include "uart.h"
 
@@ -650,9 +651,83 @@ void UnpackRxData(PCOM_DATA_T pmsg)
 
 
 
+/* 0x45 request; 0x46 response with status at byte 3. */
+enum {
+    FOOT_OK, FOOT_HIGH, FOOT_NO_CONTACT, FOOT_UNSTABLE, FOOT_TIMEOUT, FOOT_BUSY
+};
+unsigned char footCheckAttempt;
+static u8 footCheckStarted;
+static u16 previousFootError;
+
+static void FootCheck_Report(u8 status)
+{
+    CommSendFrame_get_test(0x46, status, 0, 0, 0, 0, 0);
+}
+
+static void FootCheck_Start(void)
+{
+    footCheckStarted = gu8v_HaltTime;
+    SDKImpedance.Channel = IMPEDANCE_CHANNEL_TWOLEGS;
+    BHSDKState = ENTER_IMPEDANCE;
+}
+
+void FootCheck_Poll(void)
+{
+    u16 result;
+    u8 status;
+    if (!footCheckAttempt)
+        return;
+    if (BHSDKState == STATE_IMPEDANCE_FINISH) {
+        result = SDKImpedance.Data;
+        if (result == 0xFFF2 || result == 0xFFFF) {
+            if (footCheckAttempt == 1) {
+                previousFootError = result;
+                footCheckAttempt = 2;
+                FootCheck_Start();
+                return;
+            }
+            if (previousFootError != result)
+                status = FOOT_UNSTABLE;
+            else
+                status = result == 0xFFF2 ? FOOT_HIGH : FOOT_NO_CONTACT;
+        } else {
+            status = (result == 0 || result == 0xFFF1) ? FOOT_UNSTABLE : FOOT_OK;
+        }
+    } else if ((u8)(gu8v_HaltTime - footCheckStarted) >= 12) {
+        status = FOOT_TIMEOUT;  /* nominal six seconds per attempt */
+    } else {
+        return;
+    }
+    footCheckAttempt = 0;
+    BHSDKState = ENTER_WEIGHT_NORMAL;
+    FootCheck_Report(status);
+}
+
 void UnpackRxData_ljl_cmd(u8 pmsg)
 {
-	switch(pmsg)
+	if (pmsg == 0x45) {
+        if (footCheckAttempt)
+            return;  /* retransmission, original reply still pending */
+        if (BHSDKState < ENTER_WEIGHT_NORMAL || BHSDKState > STATE_WEIGHT_OVERLOAD ||
+            get_two_arms || get_left_leg || get_right_leg || get_left_arm ||
+            get_right_arm || get_left_body || get_right_body || get_left_arm_right_leg ||
+            get_right_arm_left_leg || get_two_legs || get_trunk) {
+            FootCheck_Report(FOOT_BUSY);
+            return;
+        }
+        footCheckAttempt = 1;
+        FootCheck_Start();
+        return;
+    }
+    if (footCheckAttempt && (pmsg == 0x31 ||
+        (pmsg >= 0x21 && pmsg <= 0x29 && (pmsg & 1)) ||
+        (pmsg >= 0x33 && pmsg <= 0x43 && (pmsg & 1)))) {
+        /* A normal request takes ownership; never run it at 5 kHz. */
+        footCheckAttempt = 0;
+        BHSDKState = ENTER_WEIGHT_NORMAL;
+        FootCheck_Report(FOOT_BUSY);
+    }
+    switch(pmsg)
 	{
 		case 0x15:
              CommSendFrame_get_weight_test();

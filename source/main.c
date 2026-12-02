@@ -53,6 +53,7 @@ void main()
 		fun_BodyFatScalesSDK();
 
 		CommChan_Proc();
+		FootCheck_Poll();
 /*		Trace_Proc();*/
 		
 		iTest= (unsigned int)BHSDKState;
